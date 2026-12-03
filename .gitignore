@@ -2,3 +2,5 @@ config.json
 *.token
 .env
 __pycache__/
+tiktok/
+vorschau/

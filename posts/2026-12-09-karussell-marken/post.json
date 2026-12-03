@@ -19,6 +19,11 @@
   "Fotos/IMG_3911.jpg",
   "Fotos/IMG_3929.jpg"
  ],
- "status": "freigegeben",
- "woche": "2026-KW50"
+ "status": "veröffentlicht",
+ "woche": "2026-KW50",
+ "instagram": {
+  "media_id": "18117501572154399",
+  "permalink": "https://www.instagram.com/p/Dgfwww9iR_M/",
+  "veroeffentlicht": "2026-12-03T19:22+01:00"
+ }
 }

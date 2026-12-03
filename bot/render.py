@@ -47,10 +47,10 @@ def cover(img, size, fokus=(0.5, 0.5)):
     return img.crop((x, y, x + tw, y + th))
 
 
-def vertical(img, fokus=(0.5, 0.5)):
-    """9:16. Querformat wird nicht brutal beschnitten: Bild mittig, Hintergrund unscharf."""
+def vertical(img, fokus=(0.5, 0.5), fit="unscharf"):
+    """9:16. fit="unscharf": Querformat mittig auf unscharfem Hintergrund; fit="fuellen": formatfüllend zuschneiden."""
     img = ImageOps.exif_transpose(img).convert("RGB")
-    if img.height / img.width >= 1.2:
+    if fit == "fuellen" or img.height / img.width >= 1.2:
         return cover(img, VERT, fokus)
     bg = cover(img, VERT, fokus).filter(ImageFilter.GaussianBlur(40))
     bg = Image.blend(bg, Image.new("RGB", VERT, (0, 0, 0)), 0.45)
@@ -99,7 +99,7 @@ def render_video(post, src, out_file, tmp):
                 chains.append(f"anullsrc=r=44100:cl=stereo,atrim=0:{d}[a{i}]")
         else:
             still = os.path.join(tmp, f"still{i}.jpg")
-            vertical(Image.open(path), (fx, fy)).resize((W * 2, H * 2), Image.LANCZOS).save(still, quality=92)
+            vertical(Image.open(path), (fx, fy), q.get("fit", "fuellen")).resize((W * 2, H * 2), Image.LANCZOS).save(still, quality=92)
             n = int(d * 30)
             args += ["-loop", "1", "-t", str(d), "-i", still]
             chains.append(f"[{i}:v]zoompan=z='min(zoom+0.0007,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
@@ -155,7 +155,15 @@ def main():
                 for k, q in enumerate(p["quellen"], 1):
                     img = Image.open(os.path.join(a.src, q["datei"]))
                     fok = tuple(q.get("fokus", [0.5, 0.5]))
-                    out = vertical(img, fok) if typ == "story" else cover(img, size, fok)
+                    if typ == "story":
+                        out = vertical(img, fok, q.get("fit", "unscharf"))
+                    elif p.get("format") == "original":
+                        # Querformat behalten (Instagram erlaubt bis 1.91:1), Breite 1080
+                        im = ImageOps.exif_transpose(img).convert("RGB")
+                        r = min(max(im.width / im.height, 0.8), 1.91)
+                        out = cover(im, (1080, round(1080 / r)), fok)
+                    else:
+                        out = cover(img, size, fok)
                     if q.get("overlay"):
                         out = text_overlay(out, q["overlay"])
                     f = f"bild{k}.jpg"; out.save(os.path.join(d, f), quality=90, optimize=True); medien.append(f)

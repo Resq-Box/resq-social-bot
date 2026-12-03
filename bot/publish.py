@@ -130,7 +130,10 @@ def main():
         post = json.load(open(path, encoding="utf-8")); d = os.path.dirname(path)
         if nur and post["id"] != nur:
             continue
-        if "instagram" not in post.get("kanaele", []) or post.get("status") != "freigegeben":
+        test_einzeln = dry and nur
+        if "instagram" not in post.get("kanaele", []):
+            continue
+        if post.get("status") != "freigegeben" and not test_einzeln:
             continue
         ig = post.setdefault("instagram", {})
         if ig.get("permalink"):

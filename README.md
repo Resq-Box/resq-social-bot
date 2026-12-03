@@ -22,10 +22,22 @@ bereitgelegt und von dir in Zoho Social oder TikTok Studio eingeplant.
 `entwurf` → `freigegeben` → `veröffentlicht` · sonst `fehler` (3 Fehlversuche) oder `verpasst` (mehr als 24 h zu spät,
 wird absichtlich nicht mehr gepostet, damit z. B. abgelaufene Aktionen nicht nachträglich erscheinen).
 
+## Medien-Hosting
+
+Instagram holt Bilder und Videos von einer öffentlichen Adresse ab. Das Repo ist deshalb öffentlich und wird über
+GitHub Pages ausgeliefert: `https://resq-box.github.io/resq-social-bot/posts/<id>/<datei>`.
+Vorschau der Woche: `https://resq-box.github.io/resq-social-bot/vorschau/<Woche>.html`.
+(Direkt-Upload ist bei Meta für diese App nicht freigeschaltet.)
+
+## Test
+
+`tests/anfrage.json` ändern und pushen, z. B. `{"modus":"test","nur":"<post-id>"}` oder `{"modus":"check"}`.
+Ergebnis steht danach in `tests/ergebnis.txt`. Ein Test veröffentlicht nie etwas.
+
 ## Sicherheit
 
 - Der Meta-Zugang liegt **nur** als GitHub-Secret (`META_PAGE_TOKEN`, `META_PAGE_ID`, `IG_USER_ID`), nie im Code.
-- Repo ist privat. Fehlgeschlagene Läufe schickt GitHub per E-Mail.
+- Repo ist öffentlich (für die Medien), enthält aber keine Zugangsdaten. Fehlgeschlagene Läufe schickt GitHub per E-Mail.
 
 ## Manuell auslösen
 

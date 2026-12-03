@@ -138,6 +138,10 @@ def main():
         print(f"Token: Länge {len(TOK)}, beginnt mit {TOK[:3]!r}, nur Buchstaben/Ziffern: {TOK.isalnum()}")
         print(call("GET", IG, fields="username,media_count"))
         print(call("GET", f"{IG}/content_publishing_limit", fields="config,quota_usage"))
+        r = call("GET", f"{IG}/media", fields="timestamp,media_type,media_product_type,caption,permalink", limit="50")
+        for m in r.get("data", []):
+            cap = (m.get("caption") or "").replace("\n", " ")[:70]
+            print(m["timestamp"][:16], m.get("media_product_type"), m.get("media_type"), m.get("permalink"), "|", cap)
         return
     now = datetime.datetime.now(TZ)
     done, fehler = 0, 0

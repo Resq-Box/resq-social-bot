@@ -213,7 +213,8 @@ def main():
         m = "".join(f'<video src="{rel}/{x}" controls muted playsinline></video>' if x.endswith(".mp4")
                     else f'<img src="{rel}/{x}" loading="lazy">' for x in post["medien"])
         dt = datetime.datetime.fromisoformat(post["wann"]).strftime("%a %d.%m. %H:%M")
-        rows.append(f'<article><header><b>{dt}</b> · {post["typ"]} · {", ".join(post["kanaele"])}'
+        st = post.get("status", "entwurf") + (f' ({post["hinweis"]})' if post.get("hinweis") else "")
+        rows.append(f'<article><header><b>{dt}</b> · {post["typ"]} · {", ".join(post["kanaele"])} · <i>{html.escape(st)}</i>'
                     f'<code>{post["id"]}</code></header><div class="m">{m}</div>'
                     f'<pre>{html.escape(post["text"])}</pre></article>')
     page = f"""<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

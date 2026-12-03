@@ -1,7 +1,7 @@
 {
  "id": "2026-12-10-reel-zuhause",
  "typ": "reel",
- "wann": "2026-12-10T18:30",
+ "wann": "2026-12-10T18:00",
  "kanaele": [
   "instagram",
   "tiktok"
@@ -14,6 +14,7 @@
  "quellen": [
   "Reel 2 (1).mov"
  ],
- "status": "entwurf",
- "woche": "2026-KW50"
+ "status": "zurückgestellt",
+ "woche": "2026-KW50",
+ "hinweis": "Reel 2 wurde am 9.5.2026 schon gepostet"
 }

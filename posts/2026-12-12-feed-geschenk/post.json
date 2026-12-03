@@ -1,7 +1,7 @@
 {
  "id": "2026-12-12-feed-geschenk",
  "typ": "feed",
- "wann": "2026-12-12T10:00",
+ "wann": "2026-12-05T10:00",
  "kanaele": [
   "instagram"
  ],
@@ -13,6 +13,6 @@
  "quellen": [
   "Fotos/IMG_3877.jpg"
  ],
- "status": "entwurf",
+ "status": "freigegeben",
  "woche": "2026-KW50"
 }

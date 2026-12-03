@@ -1,7 +1,7 @@
 {
  "id": "2026-12-09-karussell-marken",
  "typ": "karussell",
- "wann": "2026-12-09T19:00",
+ "wann": "2026-12-03T18:00",
  "kanaele": [
   "instagram"
  ],
@@ -19,6 +19,6 @@
   "Fotos/IMG_3911.jpg",
   "Fotos/IMG_3929.jpg"
  ],
- "status": "entwurf",
+ "status": "freigegeben",
  "woche": "2026-KW50"
 }

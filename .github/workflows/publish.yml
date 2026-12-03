@@ -48,4 +48,4 @@ jobs:
           git config user.name "resq-social-bot"
           git config user.email "bot@users.noreply.github.com"
           git add posts/*/post.json || true
-          git diff --cached --quiet || (git commit -m "Status-Update $(date -u +%F\ %H:%M)" && git push)
+          git diff --cached --quiet || (git commit -m "Status-Update $(date -u +%F\ %H:%M)" && git pull --rebase -q && git push)

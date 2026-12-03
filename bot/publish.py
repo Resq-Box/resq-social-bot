@@ -120,6 +120,9 @@ def main():
     nur = sys.argv[sys.argv.index("--nur") + 1] if "--nur" in sys.argv else None
     if not (TOK and IG and PAGE):
         sys.exit("Secrets fehlen: META_PAGE_TOKEN, META_PAGE_ID, IG_USER_ID")
+    if not (TOK.startswith("EAA") and TOK.isalnum() and len(TOK) > 150):
+        sys.exit(f"META_PAGE_TOKEN sieht falsch aus (Länge {len(TOK)}, Anfang {TOK[:3]!r}). "
+                 "Erwartet: langer Wert, beginnt mit EAA, nur Buchstaben und Ziffern.")
     if "--check" in sys.argv:
         print(f"Token: Länge {len(TOK)}, beginnt mit {TOK[:3]!r}, nur Buchstaben/Ziffern: {TOK.isalnum()}")
         print(call("GET", IG, fields="username,media_count"))

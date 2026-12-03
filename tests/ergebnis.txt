@@ -1,4 +1,28 @@
-Lauf 2026-12-03T10:20:49Z modus=test nur=2026-12-10-reel-zuhause
-TEST OK (nichts veröffentlicht): 2026-12-10-reel-zuhause 17904838368674043
-Fertig: 1 ok, 0 Fehler
+Lauf 2026-12-03T10:30:20Z modus=check nur=
+Token: Länge 221, beginnt mit 'EAA', nur Buchstaben/Ziffern: True
+{'id': '17841480221277605', 'media_count': 26, 'username': 'resq_box26'}
+{'data': [{'quota_usage': 0, 'config': {'quota_total': 100, 'quota_duration': 86400}}]}
+2026-11-27T09:01 FEED IMAGE https://www.instagram.com/p/DgPT0GpFWgk/ | Heute ist Blackout Friday. ⚫  Mit dem Code BLACKOUT26 sparst du 15 % a
+2026-11-25T17:31 REELS VIDEO https://www.instagram.com/reel/DgLEl5jB_PR/ | Am Freitag gehen bei uns die Lichter aus. ⚫  BLACKOUT FRIDAY: 15 % auf
+2026-11-23T18:00 FEED IMAGE https://www.instagram.com/p/DgF-ZRUCANP/ | BLACKOUT FRIDAY ⚫  Diese Woche gehen bei uns die Lichter aus und die P
+2026-11-21T09:01 FEED CAROUSEL_ALBUM https://www.instagram.com/p/Df_3EoLl59c/ | Notvorrat für Gemeinden, Firmen und Institutionen 🏢  Ob Notfalltreffpu
+2026-11-05T08:08 REELS VIDEO https://www.instagram.com/reel/DfWkQiwDlQG/ | Strom weg. Und jetzt? 🔦  Mit der RESQ-BOX hast du Licht, Infos und war
+2026-11-02T18:06 FEED CAROUSEL_ALBUM https://www.instagram.com/p/DfP6TOFm0g2/ | Kein Wasser aus dem Hahn? Kein Problem. 💧  4 Wege zu sauberem Wasser i
+2026-05-25T15:20 REELS VIDEO https://www.instagram.com/reel/DYxDOC_GolU/ | Kein Strom. Kein Wasser. Und du musst aufs Klo. Daran denkt niemand — 
+2026-05-15T15:17 REELS VIDEO https://www.instagram.com/reel/DYXS58hlC3b/ | Ja, in der RESQ-BOX ist eine Damenbinde. Nein, nicht nur dafür. Watte 
+2026-05-14T10:30 REELS VIDEO https://www.instagram.com/reel/DYUNQcKgDzB/ | Wir haben die RESQ-BOX getestet. Nicht im Labor. Sondern so, wie das L
+2026-05-12T12:56 REELS VIDEO https://www.instagram.com/reel/DYPUUkvFa0F/ | 🌲 Draußen unterwegs. Auf alles vorbereitet. Die RESQ-BOX immer griffbe
+2026-05-11T07:30 REELS VIDEO https://www.instagram.com/reel/DYMKFkGAUL1/ | Vorbereitung ist kein Hobby. Es ist Verantwortung. Für die Menschen, d
+2026-05-09T14:46 FEED IMAGE https://www.instagram.com/p/DYHyyT8DbmC/ | 110 Liter. Wasserdicht. Stossfest. Reflektoren an der Seite. Gebaut fü
+2026-05-09T14:44 FEED IMAGE https://www.instagram.com/p/DYHykU4jV5M/ | Notfallnahrung, die man tatsächlich essen will. Tactical Foodpack: hoc
+2026-05-09T14:42 FEED IMAGE https://www.instagram.com/p/DYHyUNhDYPQ/ | Im Ernstfall suchst du nicht. Du greifst. Jedes Teil hat seinen Platz.
+2026-05-09T14:40 FEED IMAGE https://www.instagram.com/p/DYHyIZbDV-T/ | Information ist Überleben. Werkzeug ist Kontrolle. Beides liegt in dei
+2026-05-09T14:36 FEED IMAGE https://www.instagram.com/p/DYHxkmnjaqQ/ | Hygiene ist kein Luxus. Im Ernstfall ist sie Gesundheitsschutz. Desinf
+2026-05-09T14:33 FEED IMAGE https://www.instagram.com/p/DYHxRVZDaze/ | Sauberes Wasser. Warme Mahlzeit. Mitten im Chaos. Katadyn Wasserfilter
+2026-05-09T14:30 FEED IMAGE https://www.instagram.com/p/DYHw58tjSxB/ | Kein Schnickschnack. Kein Spielzeug. Gegenstände, die zählen, wenn son
+2026-05-09T14:20 FEED IMAGE https://www.instagram.com/p/DYHvvnkDTmJ/ | Was da drin ist? Alles, woran du im Ernstfall nicht gedacht hast. resq
+2026-05-09T14:15 REELS VIDEO https://www.instagram.com/reel/DYHuyE9ATv0/ | Pipelines gesprengt. Seekabel durchtrennt. Kraftwerke gehackt. Alles s
+2026-05-09T14:06 REELS VIDEO https://www.instagram.com/reel/DYHt8moAA-n/ | Die Schweiz ist sicher? Jedes 6. Wohnhaus steht in einer Gefahrenzone.
+2026-05-09T14:00 REELS VIDEO https://www.instagram.com/reel/DYHtET7gdFb/ | Das Bundesamt für Bevölkerungsschutz sagt: Bereite dich vor. Nicht mor
+2026-05-09T13:23 REELS VIDEO https://www.instagram.com/reel/DYHo3A3ggpi/ | Stromausfall. Kein Licht, kein Netz, kein Plan. Und du? Bist du bereit
 exit=0

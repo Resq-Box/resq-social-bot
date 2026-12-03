@@ -79,8 +79,10 @@ def video_container(path, media_type, caption=None):
     cid, uri = r["id"], r.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{V}/{r['id']}"
     data = open(path, "rb").read()
     req = urllib.request.Request(uri, data=data, method="POST", headers={
-        "Authorization": f"OAuth {TOK}", "offset": "0", "file_size": str(len(data))})
-    _open(req, timeout=600)
+        "Authorization": f"OAuth {TOK}", "offset": "0", "file_size": str(len(data)),
+        "Content-Type": "application/octet-stream"})
+    print("  Upload an", uri.split("?")[0].replace(cid, "<id>"), len(data), "Bytes")
+    print("  Antwort:", _open(req, timeout=600))
     return cid
 
 

@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Test ausführen (veröffentlicht nie etwas)
+      - name: Test oder Posten auf Anfrage
         env:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
@@ -32,11 +32,12 @@ jobs:
           NUR=$(python3 -c "import json;print(json.load(open('tests/anfrage.json')).get('nur',''))")
           ARGS="--check"
           [ "$MODUS" = "test" ] && ARGS="--dry --nur $NUR"
+          [ "$MODUS" = "posten" ] && ARGS=""
           { echo "Lauf $(date -u +%FT%TZ) modus=$MODUS nur=$NUR"; python3 bot/publish.py $ARGS 2>&1; echo "exit=$?"; } > tests/ergebnis.txt || true
           cat tests/ergebnis.txt
       - name: Ergebnis speichern
         run: |
           git config user.name "resq-social-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add tests/ergebnis.txt
+          git add tests/ergebnis.txt posts/*/post.json
           git diff --cached --quiet || (git commit -m "Testergebnis" && git pull --rebase -X theirs -q && git push)

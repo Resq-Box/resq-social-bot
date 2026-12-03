@@ -111,6 +111,12 @@ def build_container(post, d):
     return call("POST", f"{IG}/media", media_type="CAROUSEL", children=",".join(kids), caption=cap)["id"]
 
 
+def token_pruefen():
+    if not (TOK.startswith("EAA") and TOK.isalnum() and len(TOK) > 150):
+        sys.exit(f"META_PAGE_TOKEN sieht falsch aus (Länge {len(TOK)}, Anfang {TOK[:3]!r}). "
+                 "Erwartet: langer Wert, beginnt mit EAA, nur Buchstaben und Ziffern.")
+
+
 def save(path, post):
     json.dump(post, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
@@ -120,10 +126,8 @@ def main():
     nur = sys.argv[sys.argv.index("--nur") + 1] if "--nur" in sys.argv else None
     if not (TOK and IG and PAGE):
         sys.exit("Secrets fehlen: META_PAGE_TOKEN, META_PAGE_ID, IG_USER_ID")
-    if not (TOK.startswith("EAA") and TOK.isalnum() and len(TOK) > 150):
-        sys.exit(f"META_PAGE_TOKEN sieht falsch aus (Länge {len(TOK)}, Anfang {TOK[:3]!r}). "
-                 "Erwartet: langer Wert, beginnt mit EAA, nur Buchstaben und Ziffern.")
     if "--check" in sys.argv:
+        token_pruefen()
         print(f"Token: Länge {len(TOK)}, beginnt mit {TOK[:3]!r}, nur Buchstaben/Ziffern: {TOK.isalnum()}")
         print(call("GET", IG, fields="username,media_count"))
         print(call("GET", f"{IG}/content_publishing_limit", fields="config,quota_usage"))
@@ -150,6 +154,7 @@ def main():
             save(path, post); print("VERPASST", post["id"]); continue
         if done >= MAX_PRO_LAUF:
             break
+        token_pruefen()
         try:
             cid = ig.get("container") or build_container(post, d)
             wait_ready(cid)

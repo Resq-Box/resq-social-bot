@@ -1,4 +1,4 @@
-Lauf 2026-12-03T10:06:21Z modus=test nur=2026-12-09-karussell-marken
-FEHLER 2026-12-09-karussell-marken HTTP 403: {"error":{"message":"(#200) The permission(s) pages_manage_posts are not available. It could because either they are deprecated or need to be approved by App Review.","type":"OAuthException","code":200,"fbtrace_id":"A8rJD7KTWYzTveO5rArDJv4"}}
+Lauf 2026-12-03T10:06:43Z modus=test nur=2026-12-07-reel-inhalt
+FEHLER 2026-12-07-reel-inhalt HTTP 500: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"{\"success\":false,\"error\":{\"message\":\"unknown error\"}}"}}
 Fertig: 0 ok, 1 Fehler
 exit=1

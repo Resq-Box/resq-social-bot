@@ -1,0 +1,39 @@
+Lauf 2026-12-03T09:54:27Z modus=check nur=
+Traceback (most recent call last):
+  File "/home/runner/work/resq-social-bot/resq-social-bot/bot/publish.py", line 32, in _open
+    return json.load(urllib.request.urlopen(req, timeout=timeout))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/resq-social-bot/resq-social-bot/bot/publish.py", line 175, in <module>
+    main()
+  File "/home/runner/work/resq-social-bot/resq-social-bot/bot/publish.py", line 124, in main
+    print(call("GET", IG, fields="username,media_count"))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/resq-social-bot/resq-social-bot/bot/publish.py", line 44, in call
+    return _open(urllib.request.Request(url + "?" + data))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/resq-social-bot/resq-social-bot/bot/publish.py", line 36, in _open
+    raise ApiFehler(f"HTTP {e.code}: {body[:600]}")
+ApiFehler: HTTP 400: {"error":{"message":"Expected 1 '.' in the input between the postcard and the payload","type":"OAuthException","code":190,"fbtrace_id":"AqpvU1SIGhmqyJNq8vtxp6c"}}
+exit=1

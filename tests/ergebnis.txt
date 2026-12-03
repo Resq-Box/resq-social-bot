@@ -1,4 +1,4 @@
-Lauf 2026-12-03T10:18:44Z modus=test nur=2026-12-09-karussell-marken
-TEST OK (nichts veröffentlicht): 2026-12-09-karussell-marken 17904838245674043
+Lauf 2026-12-03T10:19:24Z modus=test nur=2026-12-07-reel-inhalt
+TEST OK (nichts veröffentlicht): 2026-12-07-reel-inhalt 17904838257674043
 Fertig: 1 ok, 0 Fehler
 exit=0

@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""RESQ-BOX Social-Bot: freigegebene, fällige Beiträge auf Instagram veröffentlichen.
+
+Läuft stündlich als GitHub Action. Zugangsdaten nur aus Umgebungsvariablen (GitHub Secrets):
+  META_PAGE_TOKEN, META_PAGE_ID, IG_USER_ID   (optional MEDIA_BASE_URL, GRAPH_VERSION)
+Aufruf: python3 bot/publish.py [--dry] [--nur <post-id>] [--check]
+  --dry    legt Medien-Container an und prüft sie, veröffentlicht nichts
+  --check  prüft nur Token und Kontingent
+Regeln: nur status "freigegeben", nur wenn Zeitpunkt (Zürich) erreicht, höchstens 3 pro Lauf,
+mehr als 24 h überfällig -> "verpasst" (nicht mehr posten, z.B. abgelaufene Aktionen).
+"""
+import json, os, sys, time, glob, uuid, datetime, urllib.request, urllib.parse, urllib.error
+from zoneinfo import ZoneInfo
+
+TZ = ZoneInfo("Europe/Zurich")
+V = os.environ.get("GRAPH_VERSION", "v21.0")
+TOK = os.environ.get("META_PAGE_TOKEN", "")
+PAGE = os.environ.get("META_PAGE_ID", "")
+IG = os.environ.get("IG_USER_ID", "")
+BASE_URL = os.environ.get("MEDIA_BASE_URL", "").rstrip("/")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MAX_PRO_LAUF = 3
+MAX_VERSPAETUNG_H = 24
+
+
+class ApiFehler(Exception):
+    pass
+
+
+def _open(req, timeout=120):
+    try:
+        return json.load(urllib.request.urlopen(req, timeout=timeout))
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors="replace")
+        body = body.replace(TOK, "***") if TOK else body
+        raise ApiFehler(f"HTTP {e.code}: {body[:600]}")
+
+
+def call(method, path, **p):
+    p["access_token"] = TOK
+    data = urllib.parse.urlencode(p)
+    url = f"https://graph.facebook.com/{V}/{path}"
+    if method == "GET":
+        return _open(urllib.request.Request(url + "?" + data))
+    return _open(urllib.request.Request(url, data=data.encode(), method=method))
+
+
+def upload_page_photo(path):
+    """Bild unveröffentlicht auf die Facebook-Seite laden und dessen öffentliche CDN-Adresse nutzen.
+    So braucht es keinen eigenen Webspace für Bilder."""
+    b = uuid.uuid4().hex
+    fields = {"published": "false", "temporary": "true", "access_token": TOK}
+    body = b""
+    for k, v in fields.items():
+        body += f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
+    body += (f'--{b}\r\nContent-Disposition: form-data; name="source"; filename="{os.path.basename(path)}"\r\n'
+             f'Content-Type: image/jpeg\r\n\r\n').encode() + open(path, "rb").read() + f"\r\n--{b}--\r\n".encode()
+    req = urllib.request.Request(f"https://graph.facebook.com/{V}/{PAGE}/photos", data=body, method="POST",
+                                 headers={"Content-Type": f"multipart/form-data; boundary={b}"})
+    pid = _open(req)["id"]
+    imgs = call("GET", pid, fields="images")["images"]
+    return max(imgs, key=lambda i: i["width"])["source"]
+
+
+def image_url(post_dir, f):
+    if BASE_URL:
+        return f"{BASE_URL}/{os.path.basename(post_dir)}/{f}"
+    return upload_page_photo(os.path.join(post_dir, f))
+
+
+def video_container(path, media_type, caption=None):
+    """Video direkt hochladen (resumable upload), ohne öffentliche URL."""
+    p = {"media_type": media_type, "upload_type": "resumable"}
+    if caption is not None:
+        p["caption"] = caption
+    if media_type == "REELS":
+        p["share_to_feed"] = "true"
+    r = call("POST", f"{IG}/media", **p)
+    cid, uri = r["id"], r.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{V}/{r['id']}"
+    data = open(path, "rb").read()
+    req = urllib.request.Request(uri, data=data, method="POST", headers={
+        "Authorization": f"OAuth {TOK}", "offset": "0", "file_size": str(len(data))})
+    _open(req, timeout=600)
+    return cid
+
+
+def wait_ready(cid, tries=60):
+    for _ in range(tries):
+        s = call("GET", cid, fields="status_code,status").get("status_code")
+        if s == "FINISHED":
+            return
+        if s in ("ERROR", "EXPIRED"):
+            raise ApiFehler(f"Container {cid} Status {s}: {call('GET', cid, fields='status').get('status')}")
+        time.sleep(5)
+    raise ApiFehler(f"Container {cid} nach {tries*5}s nicht bereit")
+
+
+def build_container(post, d):
+    typ, med, cap = post["typ"], post["medien"], post.get("text", "")
+    if typ == "reel":
+        return video_container(os.path.join(d, med[0]), "REELS", cap)
+    if typ == "story":
+        if med[0].endswith(".mp4"):
+            return video_container(os.path.join(d, med[0]), "STORIES")
+        return call("POST", f"{IG}/media", media_type="STORIES", image_url=image_url(d, med[0]))["id"]
+    if typ == "feed" or len(med) == 1:
+        return call("POST", f"{IG}/media", image_url=image_url(d, med[0]), caption=cap)["id"]
+    kids = [call("POST", f"{IG}/media", image_url=image_url(d, f), is_carousel_item="true")["id"] for f in med[:10]]
+    for k in kids:
+        wait_ready(k)
+    return call("POST", f"{IG}/media", media_type="CAROUSEL", children=",".join(kids), caption=cap)["id"]
+
+
+def save(path, post):
+    json.dump(post, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def main():
+    dry = "--dry" in sys.argv
+    nur = sys.argv[sys.argv.index("--nur") + 1] if "--nur" in sys.argv else None
+    if not (TOK and IG and PAGE):
+        sys.exit("Secrets fehlen: META_PAGE_TOKEN, META_PAGE_ID, IG_USER_ID")
+    if "--check" in sys.argv:
+        print(call("GET", IG, fields="username,media_count"))
+        print(call("GET", f"{IG}/content_publishing_limit", fields="config,quota_usage"))
+        return
+    now = datetime.datetime.now(TZ)
+    done, fehler = 0, 0
+    for path in sorted(glob.glob(os.path.join(ROOT, "posts", "*", "post.json"))):
+        post = json.load(open(path, encoding="utf-8")); d = os.path.dirname(path)
+        if nur and post["id"] != nur:
+            continue
+        if "instagram" not in post.get("kanaele", []) or post.get("status") != "freigegeben":
+            continue
+        ig = post.setdefault("instagram", {})
+        if ig.get("permalink"):
+            continue
+        wann = datetime.datetime.fromisoformat(post["wann"]).replace(tzinfo=TZ)
+        if wann > now and not (dry and nur):
+            continue
+        if (now - wann).total_seconds() > MAX_VERSPAETUNG_H * 3600 and not dry:
+            post["status"] = "verpasst"; ig["hinweis"] = f"mehr als {MAX_VERSPAETUNG_H} h überfällig, nicht gepostet"
+            save(path, post); print("VERPASST", post["id"]); continue
+        if done >= MAX_PRO_LAUF:
+            break
+        try:
+            cid = ig.get("container") or build_container(post, d)
+            wait_ready(cid)
+            if dry:
+                print("TEST OK (nichts veröffentlicht):", post["id"], cid); done += 1; continue
+            ig["container"] = cid; save(path, post)
+            mid = call("POST", f"{IG}/media_publish", creation_id=cid)["id"]
+            ig.pop("container", None)
+            ig.update(media_id=mid, permalink=call("GET", mid, fields="permalink").get("permalink"),
+                      veroeffentlicht=datetime.datetime.now(TZ).isoformat(timespec="minutes"))
+            post["status"] = "veröffentlicht"; save(path, post); done += 1
+            print("VERÖFFENTLICHT", post["id"], ig["permalink"])
+        except ApiFehler as e:
+            fehler += 1
+            ig["versuche"] = ig.get("versuche", 0) + 1; ig["fehler"] = str(e)[:500]; ig.pop("container", None)
+            if ig["versuche"] >= 3:
+                post["status"] = "fehler"
+            if not dry:
+                save(path, post)
+            print("FEHLER", post["id"], e)
+    print(f"Fertig: {done} ok, {fehler} Fehler")
+    if fehler:
+        sys.exit(1)  # macht den Lauf in GitHub rot -> E-Mail-Benachrichtigung
+
+
+if __name__ == "__main__":
+    main()

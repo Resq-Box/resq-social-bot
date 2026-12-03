@@ -1,0 +1,51 @@
+name: Instagram posten
+
+on:
+  schedule:
+    - cron: "7 * * * *"   # stündlich (UTC), Zeitpunkte in post.json sind Zürcher Zeit
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: "normal, test (nichts veröffentlichen) oder check (nur Token prüfen)"
+        default: "normal"
+      nur:
+        description: "optional: nur diese Post-ID"
+        default: ""
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  posten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fällige Beiträge veröffentlichen
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          MODUS: ${{ inputs.modus }}
+          NUR: ${{ inputs.nur }}
+        run: |
+          ARGS=""
+          [ "$MODUS" = "test" ] && ARGS="--dry"
+          [ "$MODUS" = "check" ] && ARGS="--check"
+          [ -n "$NUR" ] && ARGS="$ARGS --nur $NUR"
+          python3 bot/publish.py $ARGS
+      - name: Status zurückschreiben
+        if: always()
+        run: |
+          git config user.name "resq-social-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add posts/*/post.json || true
+          git diff --cached --quiet || (git commit -m "Status-Update $(date -u +%F\ %H:%M)" && git push)

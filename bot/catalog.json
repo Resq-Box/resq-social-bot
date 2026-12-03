@@ -1,0 +1,25 @@
+{
+ "_info": "Bildkatalog RESQ-BOX. Quelle: 03_Marketing & Kommunikation/Fotos & Videos/Fotos/IMG_<nr>.jpg. Der Ordner Render/ ist ein exaktes Duplikat und wird nicht verwendet. 'hoch' = Hochformat.",
+ "themen": {
+  "box-aussen":   {"nr": "3823-3830,3858-3866,3871", "hinweis": "Box aussen, Logo, WEEKPACK-Schriftzug"},
+  "box-hero":     {"nr": "3851,3852,3856,3857,3875-3881", "hinweis": "Box frontal, dunkler Hintergrund, Hero-Bilder"},
+  "box-offen":    {"nr": "3831,3844,3845,3869,3870", "hinweis": "Box offen, Cases sichtbar"},
+  "cases":        {"nr": "3833-3843", "hinweis": "Cases mit Beschriftung (Verpflegung, Wasser, Erste-Hilfe, Hygiene, Werkzeug, Lichtquelle, Kochen)"},
+  "details":      {"nr": "3832,3853-3855,3867,3868,3970-3975", "hinweis": "Verschluss, Griff, Ablassschraube, Rollen"},
+  "logo":         {"nr": "3873,3874,3882,3883", "hinweis": "Logo auf Deckel"},
+  "verpflegung":  {"nr": "3884-3898", "hinweis": "Tactical Foodpack"},
+  "wasser":       {"nr": "3899-3915,3965-3969", "hinweis": "Katadyn Hiker Pro, Micropur, Faltkanister"},
+  "licht-radio":  {"nr": "3916-3927", "hinweis": "Kurbelradio, Kerzen, Petzl-Stirnlampe"},
+  "werkzeug":     {"nr": "3928-3940", "hinweis": "Handschuhe, Multitool, Klebeband, Radio"},
+  "hygiene":      {"nr": "3941-3950", "hinweis": "Feuchttücher, Desinfektion, Masken, Zahnbürste"},
+  "kochen":       {"nr": "3951-3964", "hinweis": "Gaskartusche, Notizbuch, Stift"}
+ },
+ "hoch": "3842,3843,3879,3880,3889-3896,3901-3908,3913,3916-3922,3934,3936-3940,3947-3953,3957-3959,3965,3966,3970-3975",
+ "videos": {
+  "FInal_01.mov": "Imagefilm 6:46 min, Querformat 4096x3112, mit Ton (Musik prüfen!)",
+  "Reel 1 (1).mov": "56 s, Hochformat 3112x4096",
+  "Reel 2 (1).mov": "32 s, Hochformat",
+  "Reel 3 (1).mov": "38 s, Hochformat"
+ },
+ "bereits_verwendet_datei": "bot/used.json"
+}

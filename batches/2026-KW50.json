@@ -1,0 +1,62 @@
+{
+ "woche": "2026-KW50",
+ "posts": [
+  {
+   "id": "2026-12-07-reel-inhalt", "typ": "reel", "wann": "2026-12-07T18:30",
+   "kanaele": ["instagram", "tiktok"], "ton": "stumm",
+   "overlay": [
+    {"text": "Was steckt in\nder RESQ-BOX?", "von": 0, "bis": 2.2},
+    {"text": "Verpflegung", "von": 4.4, "bis": 6.4},
+    {"text": "Wasser", "von": 6.6, "bis": 8.6},
+    {"text": "Licht", "von": 8.8, "bis": 10.8},
+    {"text": "Werkzeug", "von": 11.0, "bis": 13.0},
+    {"text": "Hygiene", "von": 13.2, "bis": 15.2},
+    {"text": "Fertig gepackt.\n2 Personen, 1 Woche.", "von": 15.4, "bis": 18.2}
+   ],
+   "quellen": [
+    {"datei": "Fotos/IMG_3876.jpg", "dauer": 2.2},
+    {"datei": "Fotos/IMG_3851.jpg", "dauer": 2.2},
+    {"datei": "Fotos/IMG_3886.jpg", "dauer": 2.2},
+    {"datei": "Fotos/IMG_3911.jpg", "dauer": 2.2},
+    {"datei": "Fotos/IMG_3924.jpg", "dauer": 2.2},
+    {"datei": "Fotos/IMG_3935.jpg", "dauer": 2.2},
+    {"datei": "Fotos/IMG_3942.jpg", "dauer": 2.2},
+    {"datei": "Fotos/IMG_3880.jpg", "dauer": 2.8}
+   ],
+   "text": "Was steckt eigentlich in der RESQ-BOX? 📦\n\nVerpflegung, Wasser, Licht, Werkzeug, Hygiene und mehr: 34 Teile in beschrifteten, wasserdichten Cases. Fertig gepackt für 2 Personen und 1 Woche.\n\n👉 Komplette Inhaltsliste auf resq-box.ch\n\n#notvorrat #notfallbox #resqbox #schweiz #vorbereitetsein",
+   "tiktok_text": "Was steckt in der RESQ-BOX? 📦 34 Teile, fertig gepackt für 2 Personen und 1 Woche. #notvorrat #notfallbox #schweiz #vorbereitetsein #resqbox"
+  },
+  {
+   "id": "2026-12-08-story-licht", "typ": "story", "wann": "2026-12-08T12:00", "kanaele": ["instagram"],
+   "quellen": [{"datei": "Fotos/IMG_3922.jpg", "overlay": "Stromausfall?\nLicht ist schon gepackt."}],
+   "text": ""
+  },
+  {
+   "id": "2026-12-09-karussell-marken", "typ": "karussell", "wann": "2026-12-09T19:00", "kanaele": ["instagram"],
+   "quellen": [
+    {"datei": "Fotos/IMG_3935.jpg"},
+    {"datei": "Fotos/IMG_3924.jpg"},
+    {"datei": "Fotos/IMG_3911.jpg"},
+    {"datei": "Fotos/IMG_3929.jpg"}
+   ],
+   "text": "Markenprodukte statt No-Name. 🇨🇭\n\nIn der RESQ-BOX steckt Ausrüstung, der du vertrauen kannst: Victorinox, Katadyn, Petzl.\nZusammengestellt und gepackt in der Schweiz. Swiss Assembled.\n\nUnd weil wir hinter unserer Box stehen, gibt es 10 Jahre freiwillige Garantie auf Box, Cases und Produkte ohne Ablaufdatum.\n\n👉 Link in der Bio\n\n#victorinox #katadyn #petzl #swissassembled #notvorrat #resqbox"
+  },
+  {
+   "id": "2026-12-10-reel-zuhause", "typ": "reel", "wann": "2026-12-10T18:30",
+   "kanaele": ["instagram", "tiktok"], "ton": "original",
+   "quellen": [{"datei": "Reel 2 (1).mov", "start": 0, "dauer": 31.9}],
+   "text": "Wenn es darauf ankommt, zählt Zuhause. 🏠\n\nBist du ehrlich vorbereitet? Mit der RESQ-BOX hast du alles für 2 Personen und 1 Woche an einem Ort.\n\nVorbereitet sein. Ganz entspannt.\n👉 Link in der Bio\n\n#notvorrat #vorbereitetsein #resqbox #schweiz",
+   "tiktok_text": "Bist du ehrlich vorbereitet? 🏠 #notvorrat #vorbereitetsein #schweiz #resqbox"
+  },
+  {
+   "id": "2026-12-12-feed-geschenk", "typ": "feed", "wann": "2026-12-12T10:00", "kanaele": ["instagram"],
+   "quellen": [{"datei": "Fotos/IMG_3877.jpg"}],
+   "text": "Ein Geschenk, das man hoffentlich nie braucht. 🎁\n\nFür die Eltern, fürs erste eigene Zuhause oder für dich selbst:\nDie RESQ-BOX ist fertig gepackt für 2 Personen und 1 Woche.\n\n✔️ Gratis Lieferung in der ganzen Schweiz\n✔️ In 1–3 Werktagen bei dir\n✔️ Bezahlen mit TWINT oder Karte\n\nVorbereitet sein. Ganz entspannt.\n👉 Link in der Bio\n\n#geschenkidee #weihnachtsgeschenk #notvorrat #resqbox #schweiz"
+  },
+  {
+   "id": "2026-12-13-story-geschenk", "typ": "story", "wann": "2026-12-13T12:00", "kanaele": ["instagram"],
+   "quellen": [{"datei": "Fotos/IMG_3880.jpg", "overlay": "Noch ein Geschenk\ngesucht?"}],
+   "text": ""
+  }
+ ]
+}

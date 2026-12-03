@@ -1,4 +1,5 @@
-Lauf 2026-12-03T10:06:43Z modus=test nur=2026-12-07-reel-inhalt
+Lauf 2026-12-03T10:07:38Z modus=test nur=2026-12-07-reel-inhalt
+  Upload an https://rupload.facebook.com/ig-api-upload/v27.0/<id> 4086643 Bytes
 FEHLER 2026-12-07-reel-inhalt HTTP 500: {"debug_info":{"retriable":false,"type":"ProcessingFailedError","message":"{\"success\":false,\"error\":{\"message\":\"unknown error\"}}"}}
 Fertig: 0 ok, 1 Fehler
 exit=1

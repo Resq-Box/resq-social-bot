@@ -10,6 +10,7 @@ batch.json beschreibt die Beiträge einer Woche (Texte schreibt Claude):
   {"id": "2026-12-08-reel", "typ": "reel", "wann": "2026-12-08T18:30",
    "kanaele": ["instagram", "tiktok"], "text": "...", "tiktok_text": "... (optional)",
    "ton": "original" | "stumm",
+   "musik": "Musik/track.mp3" (optional, lizenzierte Musik), "musik_lautstaerke": 0.35,
    "overlay": [{"text": "Strom weg?", "von": 0, "bis": 2.5}],
    "quellen": [{"datei": "Reel 1 (1).mov", "start": 3, "dauer": 6, "fokus": [0.5, 0.5]},
                {"datei": "Fotos/IMG_3876.jpg", "dauer": 2.5, "fokus": [0.5, 0.5]}]},
@@ -107,7 +108,21 @@ def render_video(post, src, out_file, tmp):
             chains.append(f"anullsrc=r=44100:cl=stereo,atrim=0:{d}[a{i}]")
         vlabels.append(f"[v{i}][a{i}]")
     n = len(post["quellen"])
-    chains.append("".join(vlabels) + f"concat=n={n}:v=1:a=1[vc][ac]")
+    chains.append("".join(vlabels) + f"concat=n={n}:v=1:a=1[vc][ac0]")
+    total = sum(float(q["dauer"]) for q in post["quellen"])
+    if post.get("musik"):
+        mpath = os.path.join(src, post["musik"])
+        if not os.path.exists(mpath):
+            sys.exit(f"Musik fehlt: {mpath}")
+        mi = n  # nächster Input-Index
+        args += ["-stream_loop", "-1", "-i", mpath]
+        vol = post.get("musik_lautstaerke", 0.35 if not stumm else 0.8)
+        fade = min(2.0, total / 4)
+        chains.append(f"[{mi}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:{total},asetpts=PTS-STARTPTS,"
+                      f"volume={vol},afade=t=in:d=0.5,afade=t=out:st={total - fade}:d={fade}[mus]")
+        chains.append("[ac0][mus]amix=inputs=2:duration=first:normalize=0[ac]")
+    else:
+        chains.append("[ac0]anull[ac]")
     last = "vc"
     for k, o in enumerate(post.get("overlay", [])):
         tf = os.path.join(tmp, f"ov{k}.txt")

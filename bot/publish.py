@@ -138,10 +138,25 @@ def main():
         print(f"Token: Länge {len(TOK)}, beginnt mit {TOK[:3]!r}, nur Buchstaben/Ziffern: {TOK.isalnum()}")
         print(call("GET", IG, fields="username,media_count"))
         print(call("GET", f"{IG}/content_publishing_limit", fields="config,quota_usage"))
-        r = call("GET", f"{IG}/media", fields="timestamp,media_type,media_product_type,caption,permalink", limit="50")
+        for metr, extra in (("online_followers", {"period": "lifetime"}),
+                            ("reach,follower_count", {"period": "day"})):
+            try:
+                print(metr, json.dumps(call("GET", f"{IG}/insights", metric=metr, **extra))[:3000])
+            except ApiFehler as e:
+                print("Insights", metr, "nicht verfügbar:", str(e)[:200])
+        print(call("GET", IG, fields="followers_count,follows_count"))
+        r = call("GET", f"{IG}/media", fields="id,timestamp,media_type,media_product_type,caption,permalink,like_count,comments_count", limit="50")
         for m in r.get("data", []):
             cap = (m.get("caption") or "").replace("\n", " ")[:70]
-            print(m["timestamp"][:16], m.get("media_product_type"), m.get("media_type"), m.get("permalink"), "|", cap)
+            ins = ""
+            try:
+                mt = "reach,views,saved,shares" if m.get("media_product_type") != "STORY" else "reach"
+                d = call("GET", f"{m['id']}/insights", metric=mt)["data"]
+                ins = " ".join(f"{x['name']}={x['values'][0]['value']}" for x in d)
+            except ApiFehler as e:
+                ins = "insights: " + str(e)[:80]
+            print(m["timestamp"][:16], m.get("media_product_type"), m.get("media_type"),
+                  f"likes={m.get('like_count')} komm={m.get('comments_count')}", ins, "|", cap[:50])
         return
     now = datetime.datetime.now(TZ)
     done, fehler = 0, 0

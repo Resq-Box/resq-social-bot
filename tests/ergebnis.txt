@@ -1,4 +1,5 @@
-Lauf 2026-12-03T09:56:14Z modus=test nur=2026-12-09-karussell-marken
-FEHLER 2026-12-09-karussell-marken HTTP 400: {"error":{"message":"Expected 1 '.' in the input between the postcard and the payload","type":"OAuthException","code":190,"fbtrace_id":"AhV_Ab9O5OKLqUQVaDtS6u5"}}
-Fertig: 0 ok, 1 Fehler
-exit=1
+Lauf 2026-12-03T10:05:55Z modus=check nur=
+Token: Länge 221, beginnt mit 'EAA', nur Buchstaben/Ziffern: True
+{'id': '17841480221277605', 'media_count': 26, 'username': 'resq_box26'}
+{'data': [{'quota_usage': 0, 'config': {'quota_total': 100, 'quota_duration': 86400}}]}
+exit=0

@@ -17,7 +17,8 @@ V = os.environ.get("GRAPH_VERSION", "v21.0")
 TOK = os.environ.get("META_PAGE_TOKEN", "").strip().strip('"').strip("'").strip().rstrip(",").strip('"')
 PAGE = os.environ.get("META_PAGE_ID", "")
 IG = os.environ.get("IG_USER_ID", "")
-BASE_URL = os.environ.get("MEDIA_BASE_URL", "").rstrip("/")
+# Öffentliche Adresse der Medien: <BASE_URL>/<post-id>/<datei>
+BASE_URL = (os.environ.get("MEDIA_BASE_URL") or "https://resq-box.github.io/resq-social-bot/posts").rstrip("/")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX_PRO_LAUF = 3
 MAX_VERSPAETUNG_H = 24
@@ -69,12 +70,16 @@ def image_url(post_dir, f):
 
 
 def video_container(path, media_type, caption=None):
-    """Video direkt hochladen (resumable upload), ohne öffentliche URL."""
-    p = {"media_type": media_type, "upload_type": "resumable"}
+    """Video-Container: per öffentlicher URL (Standard) oder, ohne BASE_URL, per Direkt-Upload."""
+    p = {"media_type": media_type}
     if caption is not None:
         p["caption"] = caption
     if media_type == "REELS":
         p["share_to_feed"] = "true"
+    if BASE_URL:
+        d = os.path.dirname(path)
+        return call("POST", f"{IG}/media", video_url=f"{BASE_URL}/{os.path.basename(d)}/{os.path.basename(path)}", **p)["id"]
+    p["upload_type"] = "resumable"
     r = call("POST", f"{IG}/media", **p)
     cid, uri = r["id"], r.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{V}/{r['id']}"
     data = open(path, "rb").read()

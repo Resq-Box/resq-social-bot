@@ -4,7 +4,7 @@
   {
    "id": "2026-12-07-reel-inhalt",
    "typ": "reel",
-   "wann": "2026-12-10T18:00",
+   "wann": "2026-12-10T19:00",
    "kanaele": [
     "instagram",
     "tiktok"
@@ -104,7 +104,7 @@
   {
    "id": "2026-12-09-karussell-marken",
    "typ": "karussell",
-   "wann": "2026-12-03T18:00",
+   "wann": "2026-12-03T19:00",
    "kanaele": [
     "instagram"
    ],
@@ -127,7 +127,7 @@
   {
    "id": "2026-12-10-reel-zuhause",
    "typ": "reel",
-   "wann": "2026-12-07T18:00",
+   "wann": "2026-12-07T19:00",
    "kanaele": [
     "instagram",
     "tiktok"
@@ -146,7 +146,7 @@
   {
    "id": "2026-12-12-feed-geschenk",
    "typ": "feed",
-   "wann": "2026-12-05T10:00",
+   "wann": "2026-12-06T19:00",
    "kanaele": [
     "instagram"
    ],
@@ -161,7 +161,7 @@
   {
    "id": "2026-12-13-story-geschenk",
    "typ": "story",
-   "wann": "2026-12-06T12:00",
+   "wann": "2026-12-05T11:00",
    "kanaele": [
     "instagram"
    ],

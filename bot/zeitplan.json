@@ -1,0 +1,10 @@
+{
+ "_info": "Beste Posting-Zeiten (Europe/Zurich), Stand 2026-12-03. Quellen: Buffer 2026, Metricool 2026, Meltwater (TikTok). Anpassen, sobald eigene Insights verfügbar sind.",
+ "instagram": {
+  "reel":      [["Mo", "19:00"], ["Do", "19:00"], ["So", "19:00"]],
+  "karussell": [["Mi", "12:00"]],
+  "story":     [["Di", "12:00"], ["Mi", "19:00"], ["Fr", "12:00"], ["Sa", "11:00"]],
+  "feed":      [["So", "19:00"]]
+ },
+ "tiktok": [["Di", "19:00"], ["Do", "12:00"], ["Sa", "19:00"], ["So", "16:00"]]
+}

@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Europe/Zurich")
 V = os.environ.get("GRAPH_VERSION", "v21.0")
-TOK = os.environ.get("META_PAGE_TOKEN", "")
+TOK = os.environ.get("META_PAGE_TOKEN", "").strip().strip('"').strip("'").strip().rstrip(",").strip('"')
 PAGE = os.environ.get("META_PAGE_ID", "")
 IG = os.environ.get("IG_USER_ID", "")
 BASE_URL = os.environ.get("MEDIA_BASE_URL", "").rstrip("/")
@@ -121,6 +121,7 @@ def main():
     if not (TOK and IG and PAGE):
         sys.exit("Secrets fehlen: META_PAGE_TOKEN, META_PAGE_ID, IG_USER_ID")
     if "--check" in sys.argv:
+        print(f"Token: Länge {len(TOK)}, beginnt mit {TOK[:3]!r}, nur Buchstaben/Ziffern: {TOK.isalnum()}")
         print(call("GET", IG, fields="username,media_count"))
         print(call("GET", f"{IG}/content_publishing_limit", fields="config,quota_usage"))
         return

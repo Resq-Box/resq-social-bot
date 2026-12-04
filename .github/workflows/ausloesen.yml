@@ -1,0 +1,39 @@
+name: Posten per Auslöser
+
+# Wird durch einen Push auf den Branch "ausloesen" gestartet (Ersatz für den unzuverlässigen GitHub-Zeitplan).
+on:
+  push:
+    branches: [ausloesen]
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  posten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fällige Beiträge veröffentlichen
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+        run: python3 bot/publish.py
+      - name: Status zurückschreiben
+        if: always()
+        run: |
+          git config user.name "resq-social-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add posts/*/post.json || true
+          git diff --cached --quiet || (git commit -m "Status-Update (Auslöser)" && git pull --rebase -q origin main && git push origin HEAD:main)

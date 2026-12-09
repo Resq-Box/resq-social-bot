@@ -185,10 +185,10 @@ def main():
         post = {"id": p["id"], "typ": typ, "wann": p["wann"], "kanaele": p.get("kanaele", ["instagram"]),
                 "text": p.get("text", ""), "tiktok_text": p.get("tiktok_text", p.get("text", "")),
                 "medien": medien, "quellen": [q["datei"] for q in p["quellen"]],
-                "status": "entwurf", "woche": woche}
+                "status": p.get("status", "entwurf"), "woche": woche}
         json.dump(post, open(os.path.join(d, "post.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         if "tiktok" in post["kanaele"]:
-            stamp = p["wann"][:16].replace(":", "").replace("T", "_")
+            stamp = p.get("tiktok_wann", p["wann"])[:16].replace(":", "").replace("T", "_")
             for m in medien:
                 shutil.copy(os.path.join(d, m), os.path.join(tik_dir, f"{stamp}_{p['id']}_{m}"))
             open(os.path.join(tik_dir, f"{stamp}_{p['id']}_text.txt"), "w", encoding="utf-8").write(post["tiktok_text"])

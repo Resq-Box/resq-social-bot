@@ -1,0 +1,66 @@
+{
+ "woche": "2026-KW51",
+ "posts": [
+  {
+   "id": "2026-12-14-reel-ich-auch",
+   "typ": "reel", "wann": "2026-12-14T19:00", "tiktok_wann": "2026-12-15T19:00",
+   "kanaele": ["instagram", "tiktok"], "status": "freigegeben", "ton": "original",
+   "quellen": [{"datei": "Reel 1 (1).mov", "start": 0, "dauer": 56}],
+   "text": "Versorgungskrisen sind kein Szenario aus dem Film. 🇨🇭\n\nDer Bund empfiehlt, für eine Woche vorzusorgen. Viele nehmen sich das vor – und schieben es dann auf. Darum haben wir die RESQ-BOX gebaut: fertig gepackt für 2 Personen und 1 Woche.\n\nVorbereitet sein. Ganz entspannt.\n👉 Link in der Bio\n\n#notvorrat #vorbereitetsein #resqbox #schweiz #notfallbox",
+   "tiktok_text": "Versorgungskrisen sind kein Film-Szenario. Bist du vorbereitet? 🇨🇭 #notvorrat #vorbereitetsein #schweiz #resqbox #notfallbox"
+  },
+  {
+   "id": "2026-12-15-story-wasser",
+   "typ": "story", "wann": "2026-12-15T12:00", "kanaele": ["instagram"], "status": "freigegeben",
+   "quellen": [{"datei": "Fotos/IMG_3906.jpg", "overlay": "Kein sauberes Wasser?\nKatadyn filtert es."}],
+   "text": ""
+  },
+  {
+   "id": "2026-12-16-karussell-ordnung",
+   "typ": "karussell", "wann": "2026-12-16T12:00", "kanaele": ["instagram"], "status": "freigegeben",
+   "quellen": [{"datei": "Fotos/IMG_3842.jpg"}, {"datei": "Fotos/IMG_3836.jpg"}, {"datei": "Fotos/IMG_3835.jpg"}, {"datei": "Fotos/IMG_3839.jpg"}, {"datei": "Fotos/IMG_3844.jpg"}],
+   "text": "Im Ernstfall zählt jede Minute. ⏱️\n\nDarum ist in der RESQ-BOX alles in beschrifteten, wasserdichten Cases verpackt: Verpflegung, Wasser, Erste Hilfe, Licht, Werkzeug, Hygiene. Kein Suchen, kein Chaos. Du greifst einfach zum richtigen Case.\n\nFertig gepackt für 2 Personen und 1 Woche.\n👉 Link in der Bio\n\n#notvorrat #notfallbox #ordnung #resqbox #schweiz"
+  },
+  {
+   "id": "2026-12-17-reel-stromausfall",
+   "typ": "reel", "wann": "2026-12-17T19:00", "tiktok_wann": "2026-12-19T19:00",
+   "kanaele": ["instagram", "tiktok"], "status": "freigegeben", "ton": "stumm",
+   "overlay": [
+    {"text": "Stromausfall.\nUnd jetzt?", "von": 0, "bis": 2.4},
+    {"text": "Stirnlampe von Petzl", "von": 2.6, "bis": 4.8},
+    {"text": "Kurbelradio:\nNews ohne Strom", "von": 5.0, "bis": 7.2},
+    {"text": "Kerzen für\nlange Abende", "von": 7.4, "bis": 9.6},
+    {"text": "Alles schon gepackt.", "von": 9.8, "bis": 12.0},
+    {"text": "RESQ-BOX\n2 Personen, 1 Woche.", "von": 12.2, "bis": 14.8}
+   ],
+   "quellen": [
+    {"datei": "Fotos/IMG_3857.jpg", "dauer": 2.5, "fit": "unscharf"},
+    {"datei": "Fotos/IMG_3920.jpg", "dauer": 2.4},
+    {"datei": "Fotos/IMG_3918.jpg", "dauer": 2.4},
+    {"datei": "Fotos/IMG_3923.jpg", "dauer": 2.4, "fit": "unscharf"},
+    {"datei": "Fotos/IMG_3916.jpg", "dauer": 2.4},
+    {"datei": "Fotos/IMG_3880.jpg", "dauer": 2.9}
+   ],
+   "text": "Stromausfall im Winter. Was jetzt? 🔦\n\nIn der RESQ-BOX ist alles schon gepackt: Petzl-Stirnlampe, Kurbelradio für Infos ohne Strom, Kerzen und vieles mehr. Für 2 Personen und 1 Woche.\n\nVorbereitet sein. Ganz entspannt.\n👉 Link in der Bio\n\n#stromausfall #blackout #notvorrat #resqbox #schweiz #vorbereitetsein",
+   "tiktok_text": "Stromausfall im Winter – was jetzt? 🔦 Alles schon gepackt. #stromausfall #blackout #notvorrat #schweiz #resqbox"
+  },
+  {
+   "id": "2026-12-18-story-lastminute",
+   "typ": "story", "wann": "2026-12-18T12:00", "kanaele": ["instagram"], "status": "freigegeben",
+   "quellen": [{"datei": "Fotos/IMG_3879.jpg", "overlay": "Last-Minute-Geschenk?\nGratis Lieferung\nin 1–3 Werktagen."}],
+   "text": ""
+  },
+  {
+   "id": "2026-12-19-story-verpflegung",
+   "typ": "story", "wann": "2026-12-19T11:00", "kanaele": ["instagram"], "status": "freigegeben",
+   "quellen": [{"datei": "Fotos/IMG_3891.jpg", "overlay": "Essen für eine Woche?\nSchon drin."}],
+   "text": ""
+  },
+  {
+   "id": "2026-12-20-feed-festtage",
+   "typ": "feed", "wann": "2026-12-20T19:00", "kanaele": ["instagram"], "status": "freigegeben", "format": "original",
+   "quellen": [{"datei": "Fotos/IMG_3851.jpg"}],
+   "text": "Die Festtage verbringen wir am liebsten zuhause. 🎄\n\nDamit es auch bei Stromausfall, Sturm oder Schnee entspannt bleibt: Die RESQ-BOX ist fertig gepackt für 2 Personen und 1 Woche.\n\nWir wünschen dir schöne und ruhige Festtage!\n\nVorbereitet sein. Ganz entspannt.\n👉 Link in der Bio\n\n#weihnachten #festtage #notvorrat #resqbox #schweiz"
+  }
+ ]
+}

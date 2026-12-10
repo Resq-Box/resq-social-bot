@@ -186,6 +186,8 @@ def main():
                 "text": p.get("text", ""), "tiktok_text": p.get("tiktok_text", p.get("text", "")),
                 "medien": medien, "quellen": [q["datei"] for q in p["quellen"]],
                 "status": p.get("status", "entwurf"), "woche": woche}
+        if "tiktok" in post["kanaele"]:
+            post["tiktok_wann"] = p.get("tiktok_wann", p["wann"])  # Zeitpunkt für Buffer/TikTok (Zürich)
         json.dump(post, open(os.path.join(d, "post.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         if "tiktok" in post["kanaele"]:
             stamp = p.get("tiktok_wann", p["wann"])[:16].replace(":", "").replace("T", "_")

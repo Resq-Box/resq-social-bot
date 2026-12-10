@@ -6,11 +6,15 @@ Läuft stündlich als GitHub Action. Zugangsdaten nur aus Umgebungsvariablen (Gi
 Aufruf: python3 bot/publish.py [--dry] [--nur <post-id>] [--check]
   --dry    legt Medien-Container an und prüft sie, veröffentlicht nichts
   --check  prüft nur Token und Kontingent
+TikTok: über Buffer (bot/tiktok_buffer.py), wenn BUFFER_API_KEY gesetzt ist.
 Regeln: nur status "freigegeben", nur wenn Zeitpunkt (Zürich) erreicht, höchstens 3 pro Lauf,
 mehr als 24 h überfällig -> "verpasst" (nicht mehr posten, z.B. abgelaufene Aktionen).
 """
 import json, os, sys, time, glob, uuid, datetime, urllib.request, urllib.parse, urllib.error
 from zoneinfo import ZoneInfo
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tiktok_buffer
 
 TZ = ZoneInfo("Europe/Zurich")
 V = os.environ.get("GRAPH_VERSION", "v21.0")
@@ -136,6 +140,10 @@ def main():
     if "--check" in sys.argv:
         token_pruefen()
         print(f"Token: Länge {len(TOK)}, beginnt mit {TOK[:3]!r}, nur Buchstaben/Ziffern: {TOK.isalnum()}")
+        try:
+            tiktok_buffer.check()
+        except Exception as e:
+            print("TikTok/Buffer-Check fehlgeschlagen:", e)
         print(call("GET", IG, fields="username,media_count"))
         print(call("GET", f"{IG}/content_publishing_limit", fields="config,quota_usage"))
         for metr, extra in (("online_followers", {"period": "lifetime"}),
@@ -201,7 +209,14 @@ def main():
             if not dry:
                 save(path, post)
             print("FEHLER", post["id"], e)
-    print(f"Fertig: {done} ok, {fehler} Fehler")
+    alle = []
+    for path in sorted(glob.glob(os.path.join(ROOT, "posts", "*", "post.json"))):
+        post = json.load(open(path, encoding="utf-8"))
+        if not nur or post["id"] == nur:
+            alle.append((path, post))
+    tk_ok, tk_fehler = tiktok_buffer.run(alle, BASE_URL, save, dry=dry)
+    print(f"Fertig: Instagram {done} ok, {fehler} Fehler · TikTok {tk_ok} ok, {tk_fehler} Fehler")
+    fehler += tk_fehler
     if fehler:
         sys.exit(1)  # macht den Lauf in GitHub rot -> E-Mail-Benachrichtigung
 

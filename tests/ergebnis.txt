@@ -1,11 +1,11 @@
-Lauf 2026-12-10T11:54:39Z modus=check nur=
+Lauf 2026-12-10T11:56:37Z modus=check nur=
 Token: Länge 221, beginnt mit 'EAA', nur Buchstaben/Ziffern: True
 Buffer-Organisation: 6b1a82baad1ac490903eea04
   Kanal tiktok     resq_box                       id=6b1a90b25ead0a865d80237c pausiert=False
 {'id': '17841480221277605', 'media_count': 31, 'username': 'resq_box26'}
 {'data': [{'quota_usage': 0, 'config': {'quota_total': 100, 'quota_duration': 86400}}]}
-Insights online_followers nicht verfügbar: HTTP 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"A1f7_4ChL4QC6FaHZg2IvW4"}}
-Insights reach,follower_count nicht verfügbar: HTTP 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"Auyu9X680Cuo1jYwRqowuYC"}}
+Insights online_followers nicht verfügbar: HTTP 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"ANUXp8S21WMTYG6Mwsgk8d7"}}
+Insights reach,follower_count nicht verfügbar: HTTP 400: {"error":{"message":"(#10) Application does not have permission for this action","code":10,"type":"OAuthException","fbtrace_id":"A0ZDdTImCuIzTFcjdC6iCU4"}}
 {'id': '17841480221277605', 'followers_count': 126, 'follows_count': 31}
 2026-12-07T18:11 REELS VIDEO likes=17 komm=0 insights: HTTP 400: {"error":{"message":"(#10) Application does not have permission for th | Wenn es darauf ankommt, zählt Zuhause. 🏠  Bist du 
 2026-12-06T18:10 FEED IMAGE likes=2 komm=0 insights: HTTP 400: {"error":{"message":"(#10) Application does not have permission for th | Ein Geschenk, das man hoffentlich nie braucht. 🎁  

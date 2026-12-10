@@ -1,8 +1,7 @@
 # RESQ-BOX Social-Bot
 
 Erstellt jede Woche aus den vorhandenen Fotos und Videos Beiträge, Karussells, Storys und Reels,
-holt deine Freigabe ab und veröffentlicht sie automatisch auf Instagram. TikTok-Videos werden fertig
-bereitgelegt und von dir in Zoho Social oder TikTok Studio eingeplant.
+holt deine Freigabe ab und veröffentlicht sie automatisch auf Instagram und (über Buffer) auf TikTok.
 
 ## Ablauf pro Woche
 
@@ -13,9 +12,21 @@ bereitgelegt und von dir in Zoho Social oder TikTok Studio eingeplant.
    Status auf `freigegeben` und lädt das Paket hier hoch.
 4. **Instagram**: GitHub prüft stündlich (`.github/workflows/publish.yml`) und veröffentlicht fällige, freigegebene Beiträge.
    Ergebnis (Link zum Post) steht danach in `posts/<id>/post.json`.
-5. **TikTok**: Videos + Texte liegen in `Social-Bot/tiktok/<Woche>/`. In Zoho Social oder TikTok Studio hochladen
-   und einplanen (ca. 5 Min./Woche). Grund: TikTok erlaubt Eigenbau-Apps nur private Posts, und Zoho kann Videos
-   nicht per Bulk-Upload einplanen.
+5. **TikTok**: Bei jedem Lauf werden freigegebene TikTok-Videos (Feld `tiktok_wann`, Zürcher Zeit) bis 8 Tage im
+   Voraus bei **Buffer** eingeplant; Buffer postet sie zur Zeit öffentlich auf TikTok. Ergebnis steht in
+   `posts/<id>/post.json` unter `"tiktok"` (`eingeplant`, `gepostet`, `fehler`, `verpasst`). Ohne Secret
+   `BUFFER_API_KEY` wird TikTok übersprungen und bleibt manuell (Dateien in `Social-Bot/tiktok/<Woche>/`).
+   Warum Buffer: TikTok erlaubt Eigenbau-Apps ohne Audit nur private Posts; Buffer ist offizieller Partner.
+
+## TikTok über Buffer einrichten (einmalig)
+
+1. Konto auf buffer.com anlegen (Gratis-Plan: 3 Kanäle, 10 geplante Posts pro Kanal).
+2. In Buffer den TikTok-Kanal verbinden (mit dem RESQ-BOX-TikTok-Konto anmelden, Zugriff erlauben).
+3. In Buffer unter Settings → API einen API-Key erstellen.
+4. GitHub → Repo → Settings → Secrets and variables → Actions → New repository secret:
+   Name `BUFFER_API_KEY`, Wert = der Key.
+5. Prüfen: `tests/anfrage.json` auf `{"modus":"check"}` setzen und pushen; in `tests/ergebnis.txt` muss der
+   TikTok-Kanal erscheinen. Gibt es mehrere TikTok-Kanäle, dessen `id` als Variable `BUFFER_TIKTOK_CHANNEL_ID` anlegen.
 
 ## Status eines Beitrags
 
@@ -36,7 +47,8 @@ Ergebnis steht danach in `tests/ergebnis.txt`. Ein Test veröffentlicht nie etwa
 
 ## Sicherheit
 
-- Der Meta-Zugang liegt **nur** als GitHub-Secret (`META_PAGE_TOKEN`, `META_PAGE_ID`, `IG_USER_ID`), nie im Code.
+- Der Meta-Zugang liegt **nur** als GitHub-Secret (`META_PAGE_TOKEN`, `META_PAGE_ID`, `IG_USER_ID`), nie im Code;
+  ebenso der Buffer-Key (`BUFFER_API_KEY`).
 - Repo ist öffentlich (für die Medien), enthält aber keine Zugangsdaten. Fehlgeschlagene Läufe schickt GitHub per E-Mail.
 
 ## Manuell auslösen

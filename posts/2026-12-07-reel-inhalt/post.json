@@ -22,12 +22,17 @@
   "Fotos/IMG_3942.jpg",
   "Fotos/IMG_3880.jpg"
  ],
- "status": "freigegeben",
+ "status": "veröffentlicht",
  "woche": "2026-KW50",
  "tiktok": {
   "status": "eingeplant",
   "buffer_post_id": "6b1ac258a001f2f92d7d81fa",
   "geplant_fuer": "2026-12-13T16:00+01:00",
   "uebergeben": "2026-12-10T16:16+01:00"
+ },
+ "instagram": {
+  "media_id": "18251700502315520",
+  "permalink": "https://www.instagram.com/reel/Dgxw_8_IP2x/",
+  "veroeffentlicht": "2026-12-10T19:10+01:00"
  }
 }

@@ -13,6 +13,7 @@ Regeln:
   (status freigegeben/veröffentlicht/fehler/verpasst; Instagram-Fehler blockieren TikTok nicht)
 - eingeplant wird, sobald tiktok_wann höchstens EINPLANEN_TAGE in der Zukunft liegt
 - schon vorbei, aber weniger als 24 h: sofort posten; mehr als 24 h: "verpasst"
+- optional "tiktok_video": eigene Datei für TikTok (z. B. Kurzfassung), sonst das erste .mp4 aus medien
 - Ergebnis steht in post.json unter "tiktok" (status eingeplant/gepostet/fehler/verpasst)
 """
 import json, os, time, datetime, urllib.request, urllib.error
@@ -162,7 +163,8 @@ def run(posts, base_url, save, dry=False):
             if not dry:
                 save(path, post)
             print("TIKTOK VERPASST", post["id"]); continue
-        video = next((m for m in post.get("medien", []) if m.endswith(".mp4")), None)
+        # eigene TikTok-Fassung (z. B. gekürzt) hat Vorrang vor dem Instagram-Video
+        video = post.get("tiktok_video") or next((m for m in post.get("medien", []) if m.endswith(".mp4")), None)
         if not video:
             continue
         url = f"{base_url}/{post['id']}/{video}"

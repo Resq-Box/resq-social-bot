@@ -17,5 +17,11 @@
   "Reel 1 (1).mov"
  ],
  "status": "freigegeben",
- "woche": "2026-KW51"
+ "woche": "2026-KW51",
+ "tiktok": {
+  "status": "eingeplant",
+  "buffer_post_id": "6b1ac25ce968c730bc5caa3e",
+  "geplant_fuer": "2026-12-15T19:00+01:00",
+  "uebergeben": "2026-12-10T16:16+01:00"
+ }
 }

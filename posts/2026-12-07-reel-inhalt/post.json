@@ -23,5 +23,11 @@
   "Fotos/IMG_3880.jpg"
  ],
  "status": "freigegeben",
- "woche": "2026-KW50"
+ "woche": "2026-KW50",
+ "tiktok": {
+  "status": "eingeplant",
+  "buffer_post_id": "6b1ac258a001f2f92d7d81fa",
+  "geplant_fuer": "2026-12-13T16:00+01:00",
+  "uebergeben": "2026-12-10T16:16+01:00"
+ }
 }

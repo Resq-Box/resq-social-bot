@@ -1,10 +1,16 @@
 {
- "_info": "Beste Posting-Zeiten (Europe/Zurich), Stand 2026-12-03. Quellen: Buffer 2026, Metricool 2026, Meltwater (TikTok). Anpassen, sobald eigene Insights verfügbar sind.",
+ "_info": "Posting-Zeiten (Europe/Zurich). Stand 2026-12-10: an eigene Daten angepasst (Instagram-Export 16.10.–8.12., TikTok via Buffer, Mai 2026). Alle Instagram-Posts vor 12 Uhr holten 0–1 Like, alle Posts um 19 Uhr 2–17 Likes; Wochenende 6./7.12. war der stärkste Zeitraum. Monatlich überprüfen.",
+ "regeln": [
+  "Instagram-Feed (Reel, Karussell, Bild) nur um 19:00, nie vormittags",
+  "Pro Tag höchstens 1 Feed-Beitrag pro Kanal; TikTok nie mehrere Videos am selben Tag (Mai 2026: 4 Videos innert 3 Minuten = 0 Views)",
+  "TikTok-Video 15–25 s, Kernaussage in den ersten 3 s (durchschnittliche Sehdauer Mai 2026: 4–7 s)",
+  "TikTok einen Tag nach dem Instagram-Reel, damit beide Plattformen das Video als neu werten"
+ ],
  "instagram": {
   "reel":      [["Mo", "19:00"], ["Do", "19:00"], ["So", "19:00"]],
-  "karussell": [["Mi", "12:00"]],
-  "story":     [["Di", "12:00"], ["Mi", "19:00"], ["Fr", "12:00"], ["Sa", "11:00"]],
-  "feed":      [["So", "19:00"]]
+  "karussell": [["Mi", "19:00"]],
+  "story":     [["Di", "12:00"], ["Mi", "12:00"], ["Fr", "12:00"], ["Sa", "11:00"]],
+  "feed":      [["Sa", "19:00"]]
  },
- "tiktok": [["Di", "19:00"], ["Do", "12:00"], ["Sa", "19:00"], ["So", "16:00"]]
+ "tiktok": [["Di", "19:00"], ["Fr", "19:00"], ["Sa", "19:00"], ["So", "16:00"]]
 }

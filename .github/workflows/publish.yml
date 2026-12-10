@@ -1,4 +1,4 @@
-name: Instagram posten
+name: Instagram + TikTok posten
 
 on:
   schedule:
@@ -34,6 +34,8 @@ jobs:
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_TIKTOK_CHANNEL_ID: ${{ vars.BUFFER_TIKTOK_CHANNEL_ID }}
           MODUS: ${{ inputs.modus }}
           NUR: ${{ inputs.nur }}
         run: |

@@ -2,6 +2,7 @@
  "id": "2026-12-07-reel-inhalt",
  "typ": "reel",
  "wann": "2026-12-10T19:00",
+ "tiktok_wann": "2026-12-13T16:00",
  "kanaele": [
   "instagram",
   "tiktok"
@@ -21,7 +22,6 @@
   "Fotos/IMG_3942.jpg",
   "Fotos/IMG_3880.jpg"
  ],
- "status": "entwurf",
- "woche": "2026-KW50",
- "hinweis": "wartet auf Musik"
+ "status": "freigegeben",
+ "woche": "2026-KW50"
 }

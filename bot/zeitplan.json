@@ -4,13 +4,72 @@
   "Instagram-Feed (Reel, Karussell, Bild) nur um 19:00, nie vormittags",
   "Pro Tag höchstens 1 Feed-Beitrag pro Kanal; TikTok nie mehrere Videos am selben Tag (Mai 2026: 4 Videos innert 3 Minuten = 0 Views)",
   "TikTok-Video 15–25 s, Kernaussage in den ersten 3 s (durchschnittliche Sehdauer Mai 2026: 4–7 s)",
-  "TikTok einen Tag nach dem Instagram-Reel, damit beide Plattformen das Video als neu werten"
+  "TikTok einen Tag nach dem Instagram-Reel, damit beide Plattformen das Video als neu werten",
+  "Auswertung 15.12.2026: Reels mit Person und Originalton holen 20–25 Likes (IG) bzw. 280–585 Aufrufe (TikTok), stumme Foto-Reels 3 Likes bzw. 0 Aufrufe -> pro Woche mind. 2 Reels mit Person und Ton",
+  "Stumme Videos nie auf TikTok; nur mit Musik (Feld 'musik') oder eigener TikTok-Fassung ('tiktok_video'). render.py nimmt TikTok sonst automatisch raus"
  ],
  "instagram": {
-  "reel":      [["Mo", "19:00"], ["Do", "19:00"], ["So", "19:00"]],
-  "karussell": [["Mi", "19:00"]],
-  "story":     [["Di", "12:00"], ["Mi", "12:00"], ["Fr", "12:00"], ["Sa", "11:00"]],
-  "feed":      [["Sa", "19:00"]]
+  "reel": [
+   [
+    "Mo",
+    "19:00"
+   ],
+   [
+    "Do",
+    "19:00"
+   ],
+   [
+    "So",
+    "19:00"
+   ]
+  ],
+  "karussell": [
+   [
+    "Mi",
+    "19:00"
+   ]
+  ],
+  "story": [
+   [
+    "Di",
+    "12:00"
+   ],
+   [
+    "Mi",
+    "12:00"
+   ],
+   [
+    "Fr",
+    "12:00"
+   ],
+   [
+    "Sa",
+    "11:00"
+   ]
+  ],
+  "feed": [
+   [
+    "Sa",
+    "19:00"
+   ]
+  ]
  },
- "tiktok": [["Di", "19:00"], ["Fr", "19:00"], ["Sa", "19:00"], ["So", "16:00"]]
+ "tiktok": [
+  [
+   "Di",
+   "19:00"
+  ],
+  [
+   "Fr",
+   "19:00"
+  ],
+  [
+   "Sa",
+   "19:00"
+  ],
+  [
+   "So",
+   "16:00"
+  ]
+ ]
 }

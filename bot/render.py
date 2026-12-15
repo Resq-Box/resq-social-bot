@@ -182,6 +182,13 @@ def main():
                     if q.get("overlay"):
                         out = text_overlay(out, q["overlay"])
                     f = f"bild{k}.jpg"; out.save(os.path.join(d, f), quality=90, optimize=True); medien.append(f)
+        kanaele_p = list(p.get("kanaele", ["instagram"]))
+        if ("tiktok" in kanaele_p and is_video and p.get("ton", "stumm") == "stumm"
+                and not p.get("musik") and not p.get("tiktok_video")):
+            # Auswertung 15.12.2026: stumme Foto-Videos bekamen auf TikTok 0 Aufrufe (13.12., Mai).
+            print(f"WARNUNG {p['id']}: stummes Video ohne Musik -> nicht auf TikTok (Feld 'musik' setzen)")
+            kanaele_p.remove("tiktok")
+        p["kanaele"] = kanaele_p
         post = {"id": p["id"], "typ": typ, "wann": p["wann"], "kanaele": p.get("kanaele", ["instagram"]),
                 "text": p.get("text", ""), "tiktok_text": p.get("tiktok_text", p.get("text", "")),
                 "medien": medien, "quellen": [q["datei"] for q in p["quellen"]],

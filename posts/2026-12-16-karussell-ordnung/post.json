@@ -21,6 +21,11 @@
   "Fotos/IMG_3839.jpg",
   "Fotos/IMG_3844.jpg"
  ],
- "status": "freigegeben",
- "woche": "2026-KW51"
+ "status": "veröffentlicht",
+ "woche": "2026-KW51",
+ "instagram": {
+  "media_id": "17996970291097899",
+  "permalink": "https://www.instagram.com/p/DhBNywpiYZo/",
+  "veroeffentlicht": "2026-12-16T19:10+01:00"
+ }
 }

@@ -1,0 +1,20 @@
+{
+ "woche": "2026-KW52",
+ "posts": [
+  {
+   "id": "2026-12-23-karussell-unterwegs",
+   "typ": "karussell",
+   "wann": "2026-12-23T19:00",
+   "kanaele": ["instagram"],
+   "status": "freigegeben",
+   "quellen": [
+    {"datei": "02_box-raptor-flussbett.jpg", "fokus": [0.5, 1.0], "overlay": "Vorsorge, die mitfährt."},
+    {"datei": "04_box-ladeflaeche-wald-nah.jpg", "fokus": [0.5, 0.7]},
+    {"datei": "05_raptor-wald-heck.jpg", "fokus": [0.5, 0.75]},
+    {"datei": "03_raptor-wald-weit.jpg", "fokus": [0.5, 0.75]},
+    {"datei": "01_box-dreckig-ladeflaeche.jpg", "fokus": [0.5, 0.5], "overlay": "Hält was aus."}
+   ],
+   "text": "Vorsorge, die mitfährt. 🚙\n\nOb zuhause im Keller oder unterwegs auf der Ladefläche: Die RESQ-BOX ist immer griffbereit. Waldweg, Flussbett, Matsch? Das robuste Hardcase steckt einiges weg, und drinnen bleibt alles geordnet.\n\nFertig gepackt für 2 Personen und 1 Woche. Damit du vorbereitet bist, egal wo du gerade bist.\n\n👉 Link in der Bio\n\n#notvorrat #vorbereitetsein #unterwegs #offroad #pickup #resqbox #schweiz"
+  }
+ ]
+}
